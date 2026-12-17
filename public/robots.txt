@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /true-cost-of-living/
+
+Sitemap: https://denislopdev.github.io/true-cost-of-living/sitemap.xml

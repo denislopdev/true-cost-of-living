@@ -1,0 +1,9 @@
+{
+  "id": "calgary",
+  "name": "Calgary",
+  "country": "Canada",
+  "currency": "CAD",
+  "region": "Alberta",
+  "references": [],
+  "notes": "No verified reference prices bundled for this city. Enter your own estimate for every expense line. The calculator works fully with your inputs."
+}

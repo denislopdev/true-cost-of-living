@@ -1,0 +1,9 @@
+{
+  "id": "miami",
+  "name": "Miami",
+  "country": "United States",
+  "currency": "USD",
+  "region": "Florida",
+  "references": [],
+  "notes": "No verified reference prices bundled for this city. Enter your own estimate for every expense line. The calculator works fully with your inputs."
+}

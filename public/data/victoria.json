@@ -1,0 +1,23 @@
+{
+  "id": "victoria",
+  "name": "Victoria",
+  "country": "Canada",
+  "currency": "CAD",
+  "region": "British Columbia",
+  "references": [
+    {
+      "city": "Victoria",
+      "country": "Canada",
+      "amount": 2630,
+      "currency": "CAD",
+      "category": "housing.rent_2br_asking",
+      "sourceUrl": "https://www150.statcan.gc.ca/n1/daily-quotidien/261216/dq261216c-eng.htm",
+      "period": "monthly",
+      "date": "2026-Q3",
+      "type": "asking_rent_2_bedroom",
+      "qualifications": "Statistics Canada average asking rent for a 2-bedroom unit, Q3 2026. Asking rents are not the same as signed lease rents.",
+      "verified": true
+    }
+  ],
+  "notes": "Included for verified StatCan rent reference. Not in the default compare list nav but available in data."
+}

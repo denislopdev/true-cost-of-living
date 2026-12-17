@@ -1,0 +1,23 @@
+{
+  "id": "vancouver",
+  "name": "Vancouver",
+  "country": "Canada",
+  "currency": "CAD",
+  "region": "British Columbia",
+  "references": [
+    {
+      "city": "Vancouver",
+      "country": "Canada",
+      "amount": 3050,
+      "currency": "CAD",
+      "category": "housing.rent_2br_asking",
+      "sourceUrl": "https://www150.statcan.gc.ca/n1/daily-quotidien/261216/dq261216c-eng.htm",
+      "period": "monthly",
+      "date": "2026-Q3",
+      "type": "asking_rent_2_bedroom",
+      "qualifications": "Statistics Canada average asking rent for a 2-bedroom unit, Q3 2026. Asking rents are not the same as signed lease rents.",
+      "verified": true
+    }
+  ],
+  "notes": "Other expense lines: enter your own estimate. Only verified rent reference is pre-filled as optional guidance."
+}

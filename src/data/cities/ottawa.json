@@ -1,0 +1,23 @@
+{
+  "id": "ottawa",
+  "name": "Ottawa",
+  "country": "Canada",
+  "currency": "CAD",
+  "region": "Ontario",
+  "references": [
+    {
+      "city": "Ottawa-Gatineau (Ontario part)",
+      "country": "Canada",
+      "amount": 2380,
+      "currency": "CAD",
+      "category": "housing.rent_2br_asking",
+      "sourceUrl": "https://www150.statcan.gc.ca/n1/daily-quotidien/261216/dq261216c-eng.htm",
+      "period": "monthly",
+      "date": "2026-Q3",
+      "type": "asking_rent_2_bedroom",
+      "qualifications": "Statistics Canada average asking rent for a 2-bedroom unit in Ottawa-Gatineau (Ontario part), Q3 2026. Applied as guidance for Ottawa comparisons. Asking rents are not signed lease rents.",
+      "verified": true
+    }
+  ],
+  "notes": "Rent reference is Ottawa-Gatineau ON part from StatCan. Other expenses: enter your own estimate."
+}
