@@ -1,8 +1,9 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { toPng } from 'html-to-image'
 import { useApp } from '../../context/AppContext'
 import { formatMoney } from '../../lib/calculations'
-import { downloadText, lifestyleToCsv } from '../../lib/export'
+import { downloadDataUrl, downloadText, lifestyleToCsv } from '../../lib/export'
 import {
   buildSharePayload,
   shareUrl,
@@ -37,10 +38,7 @@ export function Dashboard() {
   const exportPng = async () => {
     if (!cardRef.current) return
     const dataUrl = await toPng(cardRef.current, { cacheBust: true, pixelRatio: 2 })
-    const a = document.createElement('a')
-    a.href = dataUrl
-    a.download = 'tcol-summary.png'
-    a.click()
+    downloadDataUrl('tcol-summary.png', dataUrl)
   }
 
   const copyShare = async (includePrivate: boolean) => {
@@ -162,7 +160,10 @@ export function Dashboard() {
       <div className="panel no-print">
         <h3 style={{ marginTop: 0 }}>Export & share</h3>
         <div className="row">
-          <button type="button" className="btn" onClick={onSave}>
+          <Link className="btn" to="/share">
+            Open shareable card
+          </Link>
+          <button type="button" className="btn btn-secondary" onClick={onSave}>
             Save scenario
           </button>
           <button type="button" className="btn btn-secondary" onClick={exportCsv}>

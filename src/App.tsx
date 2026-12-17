@@ -7,6 +7,7 @@ import { MovingPage } from './pages/MovingPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { SalaryPage } from './pages/SalaryPage'
 import { ScenariosPage } from './pages/ScenariosPage'
+import { SharePage } from './pages/SharePage'
 import { SourcesPage } from './pages/SourcesPage'
 import { TimePage } from './pages/TimePage'
 
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="moving" element={<MovingPage />} />
         <Route path="salary" element={<SalaryPage />} />
         <Route path="time" element={<TimePage />} />
+        <Route path="share" element={<SharePage />} />
         <Route path="scenarios" element={<ScenariosPage />} />
         <Route path="sources" element={<SourcesPage />} />
         <Route path="privacy" element={<PrivacyPage />} />

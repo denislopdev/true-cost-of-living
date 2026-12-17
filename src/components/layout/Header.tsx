@@ -8,6 +8,7 @@ const links = [
   { to: '/moving', label: 'Moving Simulator' },
   { to: '/salary', label: 'Salary Calculator' },
   { to: '/time', label: 'My Time' },
+  { to: '/share', label: 'Share Card' },
   { to: '/scenarios', label: 'Saved Scenarios' },
 ]
 

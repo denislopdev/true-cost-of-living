@@ -31,4 +31,19 @@ describe('app routes', () => {
       screen.getByRole('heading', { name: 'Compare Cities' }),
     ).toBeInTheDocument()
   })
+
+  it('renders shareable result card page', () => {
+    renderAt('/true-cost-of-living/share')
+    expect(
+      screen.getByRole('heading', { name: 'Shareable result card' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('article', { name: 'Shareable result card' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save PNG' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Share result' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Expenses only/i)).toBeInTheDocument()
+  })
 })

@@ -12,6 +12,7 @@ Repository: https://github.com/denislopdev/true-cost-of-living
 - **Live dashboard** — monthly/annual/daily totals, balances, category donut, income vs expenses
 - **Compare Cities** — Edmonton, Calgary, Vancouver, Toronto, Ottawa, Montreal, NYC, LA, Miami, London, Paris, Berlin, Tel Aviv, Dubai, Tokyo, Custom
 - **Verified StatCan asking rents (CAD, 2BR, Q3 2026)** — Vancouver 3050, Toronto 2680, Victoria 2630, Ottawa-Gatineau ON 2380 ([source](https://www150.statcan.gc.ca/n1/daily-quotidien/261216/dq261216c-eng.htm))
+- **Share Card** — dedicated screenshot-friendly result card with category donut, monthly/annual totals, Save PNG / Share, privacy opt-in for income
 - **Moving Simulator**, **Salary Calculator** (user-entered deduction %), **My Time**, **What-if**, saved scenarios, CSV/PNG/print, share links
 - Static SPA — no backend, no API keys; data in `localStorage`
 

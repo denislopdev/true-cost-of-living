@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { toPng } from 'html-to-image'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { computeDashboard, formatMoney } from '../lib/calculations'
 import { downloadText, lifestyleToCsv } from '../lib/export'
 
 export function ScenariosPage() {
@@ -15,7 +14,6 @@ export function ScenariosPage() {
     lifestyle,
   } = useApp()
   const [name, setName] = useState('')
-  const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     document.title = 'Saved Scenarios | True Cost of Living'
@@ -25,8 +23,8 @@ export function ScenariosPage() {
     <main className="main">
       <h1 className="page-title">Saved Scenarios</h1>
       <p className="page-lead">
-        Scenarios stay in this browser via localStorage. Export CSV or a PNG
-        summary anytime.
+        Scenarios stay in this browser via localStorage. Export CSV anytime, or
+        open the dedicated share card for a PNG-ready diagram.
       </p>
 
       <section className="panel row">
@@ -62,51 +60,10 @@ export function ScenariosPage() {
         >
           Export current CSV
         </button>
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={async () => {
-            if (!cardRef.current) return
-            const url = await toPng(cardRef.current, { pixelRatio: 2 })
-            const a = document.createElement('a')
-            a.href = url
-            a.download = 'tcol-scenario-card.png'
-            a.click()
-          }}
-        >
-          PNG result card
-        </button>
+        <Link className="btn btn-secondary" to="/share">
+          Open shareable card
+        </Link>
       </section>
-
-      <div className="panel" ref={cardRef} style={{ marginTop: '1rem' }}>
-        <h2 style={{ marginTop: 0 }}>Shareable result card</h2>
-        <p>
-          {lifestyle.config.city}, {lifestyle.config.country} ·{' '}
-          {lifestyle.config.currency}
-        </p>
-        {(() => {
-          const dash = computeDashboard(lifestyle)
-          return (
-            <div className="stat-grid">
-              <div className="stat">
-                <div className="label">Monthly costs</div>
-                <div className="value">
-                  {formatMoney(dash.monthlyExpenses, lifestyle.config.currency)}
-                </div>
-              </div>
-              <div className="stat">
-                <div className="label">Balance</div>
-                <div className="value">
-                  {formatMoney(dash.monthlyBalance, lifestyle.config.currency)}
-                </div>
-              </div>
-            </div>
-          )
-        })()}
-        <p className="muted" style={{ fontSize: '0.8rem' }}>
-          True Cost of Living · Denis Lop
-        </p>
-      </div>
 
       <section style={{ marginTop: '1.25rem' }}>
         {scenarios.length === 0 ? (

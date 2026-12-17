@@ -18,9 +18,10 @@ export function PrivacyPage() {
       </p>
       <section className="panel stack">
         <p>
-          Share links omit income and household details by default. Choosing
-          “Share with private values” includes those fields in the URL hash —
-          treat that link as sensitive.
+          Share links and the shareable result card omit income, balance, and
+          household details by default. Opting in on the Share Card page (or
+          choosing “Share with private values”) includes those fields in the
+          card, PNG, and URL hash — treat that output as sensitive.
         </p>
         <p>
           Optional analytics: only if you configure a privacy-friendly script

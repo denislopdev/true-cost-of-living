@@ -80,6 +80,13 @@ export function downloadText(filename: string, content: string, mime: string): v
   URL.revokeObjectURL(url)
 }
 
+export function downloadDataUrl(filename: string, dataUrl: string): void {
+  const a = document.createElement('a')
+  a.href = dataUrl
+  a.download = filename
+  a.click()
+}
+
 export function summaryLines(lifestyle: LifestyleState): string[] {
   const dash = computeDashboard(lifestyle)
   const c = lifestyle.config.currency

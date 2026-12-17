@@ -1,13 +1,42 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Dashboard } from '../components/lifestyle/Dashboard'
 import { ExpenseEditor } from '../components/lifestyle/ExpenseEditor'
 import { PersonalConfigPanel } from '../components/lifestyle/PersonalConfig'
+import { ShareResultCard } from '../components/share/ShareResultCard'
 import { decodeShareHash } from '../lib/share'
-import { formatMoney } from '../lib/calculations'
+import type { SharePayload } from '../lib/share'
 import heroUrl from '../assets/hero.svg'
 
+function sharedToCardData(shared: SharePayload) {
+  const monthly = shared.monthlyExpenses ?? 0
+  const categories = (shared.categories ?? [])
+    .filter((c) => c.monthly > 0)
+    .map((c) => ({
+      id: c.id,
+      label: c.label,
+      amount: c.monthly,
+      percent: monthly > 0 ? (c.monthly / monthly) * 100 : 0,
+    }))
+
+  return {
+    city: shared.city ?? 'Shared city',
+    country: shared.country ?? '',
+    currency: shared.currency ?? 'CAD',
+    monthlyExpenses: monthly,
+    annualExpenses: monthly * 12,
+    dailyExpenses: (monthly * 12) / 365,
+    categoryBreakdown: categories,
+    monthlyIncome: shared.monthlyNetIncome,
+    monthlyBalance:
+      shared.monthlyNetIncome != null
+        ? shared.monthlyNetIncome - monthly
+        : undefined,
+  }
+}
+
 export function LifestylePage() {
-  const [shared, setShared] = useState<ReturnType<typeof decodeShareHash>>(null)
+  const [shared, setShared] = useState<SharePayload | null>(null)
 
   useEffect(() => {
     document.title = 'My Lifestyle | True Cost of Living'
@@ -37,36 +66,34 @@ export function LifestylePage() {
             <a className="btn btn-secondary" href="#summary-card" style={{ borderColor: 'rgba(255,255,255,0.35)', color: '#fff' }}>
               Jump to dashboard
             </a>
+            <Link
+              className="btn btn-secondary"
+              to="/share"
+              style={{ borderColor: 'rgba(255,255,255,0.35)', color: '#fff' }}
+            >
+              Share card
+            </Link>
           </div>
         </div>
       </section>
 
       <main className="main" id="workspace">
         {shared ? (
-          <aside className="panel" aria-label="Shared result card">
-            <h2 style={{ marginTop: 0 }}>Shared result</h2>
-            <p className="muted">
-              {shared.city}
-              {shared.country ? `, ${shared.country}` : ''} ·{' '}
-              {shared.currency ?? '—'}
-            </p>
-            {shared.monthlyExpenses != null ? (
-              <p>
-                Monthly expenses:{' '}
-                <strong>
-                  {formatMoney(shared.monthlyExpenses, shared.currency ?? 'CAD')}
-                </strong>
-              </p>
-            ) : null}
-            {shared.monthlyNetIncome != null ? (
-              <p>
-                Shared net income:{' '}
-                {formatMoney(shared.monthlyNetIncome, shared.currency ?? 'CAD')}
-              </p>
-            ) : (
-              <p className="muted">Private income values were not included.</p>
-            )}
-          </aside>
+          <section style={{ marginBottom: '1.75rem' }} aria-label="Shared result card">
+            <div className="row" style={{ marginBottom: '0.85rem', justifyContent: 'space-between' }}>
+              <h2 className="page-title" style={{ fontSize: '1.5rem', margin: 0 }}>
+                Shared result
+              </h2>
+              <Link className="btn btn-ghost" to="/share">
+                Open share studio
+              </Link>
+            </div>
+            <ShareResultCard
+              data={sharedToCardData(shared)}
+              includePrivate={shared.monthlyNetIncome != null}
+              animate
+            />
+          </section>
         ) : null}
 
         <PersonalConfigPanel />
