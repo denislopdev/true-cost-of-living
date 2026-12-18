@@ -21,15 +21,6 @@ function AnalyticsLoader() {
   return null
 }
 
-const redirect = sessionStorage.getItem('tcol-redirect')
-if (redirect) {
-  sessionStorage.removeItem('tcol-redirect')
-  const base = '/true-cost-of-living'
-  if (redirect.startsWith(base)) {
-    history.replaceState(null, '', redirect)
-  }
-}
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename="/true-cost-of-living">

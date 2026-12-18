@@ -45,6 +45,7 @@ JSON files live in `src/data/cities/`. Each reference includes city, country, am
 2. Push `main`.
 3. In the repo **Settings → Pages**, set Source to **GitHub Actions**.
 4. The workflow `.github/workflows/deploy-pages.yml` runs tests, builds, and deploys `dist/`.
+5. Post-build `scripts/spa-fallback.mjs` copies `index.html` to `404.html` and to each deep route (`share/`, `compare/`, …) so GitHub Pages returns HTTP 200 for direct links.
 
 ### If this machine has no GitHub remote yet
 
